@@ -1,0 +1,30 @@
+VARIABLES DE ENTORNO PARA NETLIFY
+
+Copia y pega estas 3 variables en:
+Netlify -> Site configuration -> Environment variables
+
+BLOQUE LISTO PARA COPIAR
+EMAIL_USER=tu_correo_gmail@gmail.com
+EMAIL_PASS=tu_contrasena_de_aplicacion_de_gmail
+EMAIL_TO=correo_destino@gmail.com
+
+Que debe llevar cada variable:
+
+1) EMAIL_USER
+- Debe ser la cuenta de Gmail que enviara los correos desde el formulario.
+- Ejemplo: nutricion.nutritips@gmail.com
+
+2) EMAIL_PASS
+- Debe ser una App Password de Gmail (NO la contrasena normal de tu cuenta).
+- Se obtiene en la seguridad de Google con verificacion en 2 pasos activada.
+- Ejemplo de formato: abcd efgh ijkl mnop
+
+3) EMAIL_TO
+- Correo que recibira los mensajes del formulario de contacto.
+- Puede ser el mismo que EMAIL_USER o uno diferente.
+- Ejemplo: juanadaircruz@gmail.com
+
+Notas:
+- No uses comillas en los valores.
+- No dejes espacios antes o despues del signo =.
+- Guarda cambios y vuelve a desplegar el sitio en Netlify.

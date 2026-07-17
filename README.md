@@ -5,71 +5,21 @@ Proyecto web institucional profesional para nutricion y bienestar.
 ## Estructura
 
 - client/: Frontend con React 19 + Vite + Tailwind + Router + Framer Motion + Swiper
-- server/: Backend con Node.js + Express + Nodemailer
+- netlify/functions/: Funciones serverless (contact.js)
 
-## Requisitos
+## Variables de entorno (Netlify)
 
-- Node.js 20+
-- npm 10+
-
-## Instalacion
-
-1. Instalar dependencias del frontend:
-
-```bash
-cd client
-npm install
-```
-
-2. Instalar dependencias del backend:
-
-```bash
-cd ../server
-npm install
-```
-
-3. Configurar variables de entorno en backend:
-
-```bash
-cp .env.example .env
-```
-
-En Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-4. Editar `.env` con tus datos SMTP:
+Configura estas variables en el panel de Netlify:
 
 ```env
-PORT=5000
 EMAIL_USER=
 EMAIL_PASS=
 EMAIL_TO=juanadaircruz@gmail.com
 ```
 
-## Ejecucion local
-
-1. Iniciar backend (puerto 5000):
-
-```bash
-cd server
-npm run dev
-```
-
-2. Iniciar frontend (puerto 5173):
-
-```bash
-cd client
-npm run dev
-```
-
-3. Abrir `http://localhost:5173`.
-
 ## API
 
-### POST /api/contact
+### POST /.netlify/functions/contact
 
 Body esperado:
 
@@ -82,22 +32,16 @@ Body esperado:
 }
 ```
 
-La API valida datos y envia un correo profesional a `EMAIL_TO` usando Nodemailer.
+La funcion valida datos y envia un correo profesional a `EMAIL_TO` usando Nodemailer.
 
 ## Produccion
 
-### Frontend en Netlify
+Despliegue unificado en Netlify:
 
-1. Build command: `npm run build`
+1. Build command: `cd client && npm install && npm run build`
 2. Publish directory: `client/dist`
-3. Base directory: `client`
-
-### Backend en Render o Railway
-
-1. Root directory: `server`
-2. Start command: `npm start`
-3. Variables de entorno: `PORT`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_TO`
-4. Habilitar CORS para tu dominio frontend en `server/index.js`
+3. Functions directory: `netlify/functions`
+4. Variables de entorno: `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_TO`
 
 ## Accesibilidad y SEO incluidos
 
