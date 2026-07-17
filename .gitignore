@@ -1,20 +1,16 @@
 # Dependencies
 node_modules/
 client/node_modules/
-server/node_modules/
 
 # Netlify local cache
 .netlify/
 
 # Build output
 client/dist/
-server/dist/
 
 # Env files
-server/.env
 client/.env
 client/.env.local
-server/.env.local
 
 # Logs
 *.log
